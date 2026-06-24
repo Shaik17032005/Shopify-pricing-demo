@@ -1,0 +1,325 @@
+<!-- Shopify Theme App Extension Block: ZIP Code-Based Product Pricing -->
+<div class="zip-pricing-block" id="ZipPricing-{{ block.id }}" data-api-url="{{ block.settings.api_url | default: 'http://localhost:3000' }}">
+  <div class="zip-pricing-card">
+    {% if block.settings.heading != blank %}
+      <h3 class="zip-pricing-heading">{{ block.settings.heading }}</h3>
+    {% endif %}
+    
+    <div class="zip-pricing-form">
+      <div class="zip-pricing-input-wrapper">
+        <input 
+          type="text" 
+          id="zip-pricing-input-{{ block.id }}" 
+          class="zip-pricing-input" 
+          placeholder="Enter ZIP Code (e.g. 10001)" 
+          maxlength="5" 
+          pattern="\d{5}"
+          inputmode="numeric"
+          aria-label="ZIP Code Input"
+        >
+        <button type="button" id="zip-pricing-btn-{{ block.id }}" class="zip-pricing-btn">
+          <span>Check Price</span>
+          <div class="zip-pricing-spinner" style="display: none;"></div>
+        </button>
+      </div>
+      <div class="zip-pricing-error" id="zip-pricing-error-{{ block.id }}" style="display: none;"></div>
+    </div>
+
+    <!-- Pricing details section shown after query -->
+    <div class="zip-pricing-results" id="zip-pricing-results-{{ block.id }}" style="display: none;">
+      <div class="zip-pricing-result-row">
+        <span class="zip-pricing-label">Price for <strong id="zip-pricing-display-zip-{{ block.id }}">10001</strong>:</span>
+        <span class="zip-pricing-value" id="zip-pricing-display-price-{{ block.id }}">$0.00</span>
+      </div>
+      <div class="zip-pricing-delivery-row">
+        <svg class="zip-pricing-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+          <rect x="1" y="3" width="15" height="13"></rect>
+          <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+          <circle cx="5.5" cy="18.5" r="2.5"></circle>
+          <circle cx="18.5" cy="18.5" r="2.5"></circle>
+        </svg>
+        <span id="zip-pricing-display-delivery-{{ block.id }}">Standard Delivery</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .zip-pricing-block {
+    margin: 1.5rem 0;
+    font-family: inherit;
+    width: 100%;
+    max-width: 400px;
+  }
+  .zip-pricing-card {
+    border: 1px solid var(--gradient-border-color, #e5e7eb);
+    border-radius: 8px;
+    padding: 1.2rem;
+    background-color: var(--gradient-background-color, #ffffff);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+  .zip-pricing-heading {
+    margin: 0 0 0.8rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gradient-text-color, #1f2937);
+  }
+  .zip-pricing-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .zip-pricing-input-wrapper {
+    display: flex;
+    gap: 0.6rem;
+    position: relative;
+  }
+  .zip-pricing-input {
+    flex: 1;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .zip-pricing-input:focus {
+    border-color: #121212;
+    box-shadow: 0 0 0 2px rgba(18, 18, 18, 0.1);
+  }
+  .zip-pricing-btn {
+    padding: 0.6rem 1.2rem;
+    background-color: var(--color-button, #121212);
+    color: var(--color-button-text, #ffffff);
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px;
+  }
+  .zip-pricing-btn:hover {
+    opacity: 0.9;
+  }
+  .zip-pricing-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+  .zip-pricing-error {
+    color: #dc2626;
+    font-size: 0.85rem;
+    margin-top: 0.2rem;
+  }
+  .zip-pricing-results {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    animation: zipPricingFadeIn 0.3s ease-out;
+  }
+  .zip-pricing-result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .zip-pricing-label {
+    font-size: 0.9rem;
+    color: #4b5563;
+  }
+  .zip-pricing-value {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #121212;
+  }
+  .zip-pricing-delivery-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: #10b981;
+    margin-top: 0.1rem;
+  }
+  .zip-pricing-icon {
+    flex-shrink: 0;
+  }
+  .zip-pricing-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: zipPricingSpin 0.8s linear infinite;
+  }
+  @keyframes zipPricingSpin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes zipPricingFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const container = document.getElementById('ZipPricing-{{ block.id }}');
+    if (!container) return;
+
+    const apiUrl = container.dataset.apiUrl;
+    const input = document.getElementById('zip-pricing-input-{{ block.id }}');
+    const button = document.getElementById('zip-pricing-btn-{{ block.id }}');
+    const errorDiv = document.getElementById('zip-pricing-error-{{ block.id }}');
+    const resultsDiv = document.getElementById('zip-pricing-results-{{ block.id }}');
+    
+    const displayZip = document.getElementById('zip-pricing-display-zip-{{ block.id }}');
+    const displayPrice = document.getElementById('zip-pricing-display-price-{{ block.id }}');
+    const displayDelivery = document.getElementById('zip-pricing-display-delivery-{{ block.id }}');
+    
+    // Fetch variant ID helper (Standard Shopify Product page layout)
+    function getVariantId() {
+      // 1. Check variant parameter in URL
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.has('variant')) {
+        return urlParams.get('variant');
+      }
+      
+      // 2. Check Shopify variant selectors in form
+      const variantSelector = document.querySelector('input[name="id"], select[name="id"]');
+      if (variantSelector) {
+        return variantSelector.value;
+      }
+      
+      // 3. Fallback to product json if available
+      try {
+        const metaEl = document.querySelector('#shopify-features');
+        // Return null if none found, api will fallback to standard
+      } catch (e) {}
+      
+      return '';
+    }
+
+    // Helper to find and update shopify theme product price elements
+    function updateShopifyThemePrices(newFormattedPrice) {
+      // Common class selectors for Shopify Dawn and standard themes
+      const priceSelectors = [
+        '.price-item--sale',
+        '.price-item--regular',
+        '.price__container .price-item',
+        '.product__price .price-item',
+        '.product-single__price'
+      ];
+      
+      priceSelectors.forEach(selector => {
+        const elements = document.querySelectorAll(selector);
+        elements.forEach(el => {
+          // Store original price if not already stored
+          if (!el.dataset.originalPrice) {
+            el.dataset.originalPrice = el.textContent.trim();
+          }
+          el.textContent = newFormattedPrice;
+          
+          // Add a subtle highlight animation
+          el.style.transition = 'color 0.3s ease';
+          el.style.color = '#dc2626'; // Highlight updated price in accent color
+        });
+      });
+    }
+
+    button.addEventListener('click', function() {
+      const zip = input.value.trim();
+      
+      // Reset states
+      errorDiv.style.display = 'none';
+      errorDiv.textContent = '';
+      resultsDiv.style.display = 'none';
+      
+      if (!/^\d{5}$/.test(zip)) {
+        errorDiv.textContent = 'Please enter a valid 5-digit ZIP code.';
+        errorDiv.style.display = 'block';
+        return;
+      }
+      
+      // Show loading spinner
+      const btnText = button.querySelector('span');
+      const spinner = button.querySelector('.zip-pricing-spinner');
+      btnText.style.display = 'none';
+      spinner.style.display = 'block';
+      button.disabled = true;
+      
+      const variantId = getVariantId();
+      const queryUrl = `${apiUrl}/api/check-price?zip=${zip}&variantId=${variantId}`;
+      
+      fetch(queryUrl)
+        .then(response => {
+          if (!response.ok) {
+            return response.json().then(err => { throw new Error(err.error || 'Server error') });
+          }
+          return response.json();
+        })
+        .then(data => {
+          if (data.success) {
+            // Display results
+            displayZip.textContent = data.zip;
+            displayPrice.textContent = data.formattedPrice;
+            displayDelivery.textContent = data.estimatedDelivery;
+            resultsDiv.style.display = 'flex';
+            
+            // Attempt to update theme prices directly on the storefront
+            updateShopifyThemePrices(data.formattedPrice);
+          } else {
+            throw new Error(data.error || 'Failed to check price.');
+          }
+        })
+        .catch(err => {
+          errorDiv.textContent = err.message || 'Error connecting to pricing service. Is the server running?';
+          errorDiv.style.display = 'block';
+          console.error('[ZIP Pricing Error]', err);
+        })
+        .finally(() => {
+          // Hide spinner
+          btnText.style.display = 'block';
+          spinner.style.display = 'none';
+          button.disabled = false;
+        });
+    });
+
+    // Listen for Enter key
+    input.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        button.click();
+      }
+    });
+
+    // Strip non-numeric inputs
+    input.addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g, '');
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "ZIP Code Price Checker",
+  "target": "section",
+  "templates": ["product"],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Check Price by ZIP Code"
+    },
+    {
+      "type": "text",
+      "id": "api_url",
+      "label": "API URL",
+      "default": "http://localhost:3000"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aetheris Carbon Smart Bike – Aetheris Gear Mock Storefront</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="storefront-header">
+    <div class="header-container">
+      <a href="#" class="brand-logo">AETHERIS</a>
+      <nav class="main-nav">
+        <a href="#" class="nav-link active">Shop</a>
+        <a href="#" class="nav-link">Technology</a>
+        <a href="#" class="nav-link">About</a>
+        <a href="#" class="nav-link">Support</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" aria-label="Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button class="icon-button cart-button" aria-label="Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <span class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Product Detail Section -->
+  <main class="product-container">
+    <!-- Left Column: Gallery -->
+    <div class="product-gallery">
+      <div class="main-image-container">
+        <img id="main-product-img" src="product.png" alt="Aetheris Carbon Smart Bike" class="gallery-image">
+      </div>
+      <div class="gallery-thumbnails">
+        <button class="thumbnail active" data-img="product.png" aria-label="Product view 1">
+          <img src="product.png" alt="Aetheris Carbon Smart Bike - side view">
+        </button>
+        <button class="thumbnail" data-img="product.png" aria-label="Product view 2">
+          <div class="thumbnail-placeholder">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            <span>Details</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Column: Product Config & Purchase Info -->
+    <div class="product-details">
+      <div class="product-meta">
+        <span class="product-badge">New Arrival</span>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="rating-count">(48 reviews)</span>
+        </div>
+      </div>
+      
+      <h1 class="product-title">Aetheris Carbon Smart Bike</h1>
+      
+      <!-- Main Price Display -->
+      <div class="product-price-wrapper">
+        <span class="product-price" id="main-product-price">$1,599.00</span>
+        <span class="price-currency">USD</span>
+      </div>
+      
+      <p class="product-short-description">
+        Experience the future of cycling. Engineered with a premium carbon fiber frame, integrated smart telemetry, and a whisper-quiet 250W electric drivetrain. Designed for urban exploration and long-distance road riding.
+      </p>
+
+      <hr class="section-divider">
+
+      <!-- Variant Selector -->
+      <div class="product-option-group">
+        <span class="option-label">Edition: <strong id="selected-variant-label">Standard Edition</strong></span>
+        <div class="variant-chips">
+          <button type="button" class="variant-chip active" data-variant-id="standard" data-base-price="1599.00">
+            <span class="chip-title">Standard</span>
+            <span class="chip-desc">Base Spec</span>
+          </button>
+          <button type="button" class="variant-chip" data-variant-id="pro" data-base-price="1899.00">
+            <span class="chip-title">Pro Edition</span>
+            <span class="chip-desc">+$300 (Carbon Wheels)</span>
+          </button>
+          <button type="button" class="variant-chip" data-variant-id="mini" data-base-price="1399.00">
+            <span class="chip-title">Mini Edition</span>
+            <span class="chip-desc">-$200 (Alloy Frame)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quantity Selector -->
+      <div class="product-option-group">
+        <span class="option-label">Quantity:</span>
+        <div class="quantity-selector">
+          <button type="button" class="qty-btn" id="qty-minus" aria-label="Decrease quantity">−</button>
+          <input type="number" id="quantity-input" class="qty-input" value="1" min="1">
+          <button type="button" class="qty-btn" id="qty-plus" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+
+      <!-- Embedded ZIP Code-Based Pricing Block (Simulating Theme App Extension) -->
+      <div class="embedded-extension-container">
+        <div class="extension-header">
+          <span class="extension-tag">Shopify App Extension Block</span>
+          <span class="extension-status">Live Connected</span>
+        </div>
+        
+        <!-- Inside this container is the exact HTML structure of our .liquid block -->
+        <div class="zip-pricing-block" id="ZipPricing-mock-block" data-api-url="">
+          <div class="zip-pricing-card">
+            <h3 class="zip-pricing-heading">Check Price & Shipping by ZIP Code</h3>
+            
+            <div class="zip-pricing-form">
+              <div class="zip-pricing-input-wrapper">
+                <input 
+                  type="text" 
+                  id="zip-pricing-input-mock-block" 
+                  class="zip-pricing-input" 
+                  placeholder="Enter ZIP Code (e.g. 10001)" 
+                  maxlength="5" 
+                  pattern="\d{5}"
+                  inputmode="numeric"
+                >
+                <button type="button" id="zip-pricing-btn-mock-block" class="zip-pricing-btn">
+                  <span>Check Price</span>
+                  <div class="zip-pricing-spinner" style="display: none;"></div>
+                </button>
+              </div>
+              <div class="zip-pricing-error" id="zip-pricing-error-mock-block" style="display: none;"></div>
+            </div>
+
+            <!-- Results details shown after query -->
+            <div class="zip-pricing-results" id="zip-pricing-results-mock-block" style="display: none;">
+              <div class="zip-pricing-result-row">
+                <span class="zip-pricing-label">Price for <strong id="zip-pricing-display-zip-mock-block">10001</strong>:</span>
+                <span class="zip-pricing-value" id="zip-pricing-display-price-mock-block">$0.00</span>
+              </div>
+              <div class="zip-pricing-delivery-row">
+                <svg class="zip-pricing-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                  <rect x="1" y="3" width="15" height="13"></rect>
+                  <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                  <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                  <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                </svg>
+                <span id="zip-pricing-display-delivery-mock-block">Standard Delivery</span>
+              </div>
+              <div class="zip-pricing-region-tag" id="zip-pricing-region-mock-block">Texas Region</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add to Cart Buttons -->
+      <div class="purchase-buttons">
+        <button type="button" class="btn btn-primary" id="add-to-cart-btn">Add to Cart</button>
+        <button type="button" class="btn btn-secondary">Buy it now</button>
+      </div>
+
+      <hr class="section-divider">
+
+      <!-- Product Details Accordion -->
+      <div class="details-accordion">
+        <details open>
+          <summary>Specifications</summary>
+          <div class="details-content">
+            <table class="specs-table">
+              <tr>
+                <td>Frame</td>
+                <td>Ultra-light carbon fiber monocoque frame</td>
+              </tr>
+              <tr>
+                <td>Motor</td>
+                <td>250W silent brushless hub motor</td>
+              </tr>
+              <tr>
+                <td>Battery</td>
+                <td>36V 10.4Ah integrated lithium-ion battery</td>
+              </tr>
+              <tr>
+                <td>Range</td>
+                <td>Up to 50 miles per charge</td>
+              </tr>
+              <tr>
+                <td>Weight</td>
+                <td>29.5 lbs (13.4 kg)</td>
+              </tr>
+            </table>
+          </div>
+        </details>
+        
+        <details>
+          <summary>Shipping & Returns</summary>
+          <div class="details-content">
+            <p>We offer free standard shipping across the United States. Use the location pricing engine above to see if your area qualifies for special regional pricing, express delivery, or priority setup services.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="drawer-header">
+        <h2>Your Cart</h2>
+        <button id="close-drawer-btn" class="close-btn" aria-label="Close cart">&times;</button>
+      </div>
+
+      <!-- Stage 1: Cart Items List -->
+      <div id="cart-stage-items" class="drawer-stage active">
+        <div class="cart-items-list" id="cart-items-container">
+          <!-- Dynamically filled by JS -->
+        </div>
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">$0.00</span>
+          </div>
+          <button id="checkout-btn" class="btn btn-primary">Proceed to Shipping</button>
+        </div>
+      </div>
+
+      <!-- Stage 2: Shipping Details Checkout -->
+      <div id="cart-stage-checkout" class="drawer-stage">
+        <div class="checkout-back-link">
+          <button id="back-to-items-btn" class="back-link-btn">&larr; Back to Cart</button>
+        </div>
+        <h3>Shipping Details</h3>
+        <form id="shipping-form" class="checkout-form">
+          <div class="form-group">
+            <label for="checkout-name">Full Name</label>
+            <input type="text" id="checkout-name" required placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label for="checkout-address">Address</label>
+            <input type="text" id="checkout-address" required placeholder="123 Main St">
+          </div>
+          <div class="form-row">
+            <div class="form-group col-6">
+              <label for="checkout-city">City</label>
+              <input type="text" id="checkout-city" required placeholder="New York">
+            </div>
+            <div class="form-group col-3">
+              <label for="checkout-state">State</label>
+              <input type="text" id="checkout-state" required placeholder="NY" maxlength="2">
+            </div>
+            <div class="form-group col-3">
+              <label for="checkout-zip">ZIP Code</label>
+              <input type="text" id="checkout-zip" class="checkout-zip-input" required placeholder="10001" maxlength="5" pattern="\d{5}">
+            </div>
+          </div>
+          <div class="shipping-info-alert" id="checkout-shipping-alert" style="display: none;">
+            <!-- Regional Shipping Rate Alert updated by JS -->
+          </div>
+          
+          <div class="checkout-totals">
+            <div class="summary-row">
+              <span>Item Price (based on ZIP)</span>
+              <span id="checkout-item-price">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Quantity</span>
+              <span id="checkout-quantity">1</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping Fee</span>
+              <span id="checkout-shipping-fee">$0.00</span>
+            </div>
+            <div class="summary-row total-row">
+              <span>Grand Total</span>
+              <span id="checkout-grand-total">$0.00</span>
+            </div>
+          </div>
+          
+          <button type="submit" id="place-order-btn" class="btn btn-secondary">Place Order</button>
+        </form>
+      </div>
+
+      <!-- Stage 3: Order Confirmed Success -->
+      <div id="cart-stage-success" class="drawer-stage">
+        <div class="success-screen">
+          <div class="success-icon">✓</div>
+          <h2>Order Confirmed!</h2>
+          <p>Thank you for your purchase. Your order number is <strong>#AE-89421</strong>.</p>
+          <div class="success-summary-box">
+            <p><strong>Shipping To:</strong></p>
+            <p id="success-shipping-name">John Doe</p>
+            <p id="success-shipping-address">123 Main St, New York, NY 10001</p>
+            <p><strong>Delivery Estimate:</strong> <span id="success-delivery-estimate" style="color: var(--color-success); font-weight: 600;">1-2 business days</span></p>
+          </div>
+          <button type="button" id="continue-shopping-btn" class="btn btn-primary">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

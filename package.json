@@ -1,0 +1,22 @@
+{
+  "name": "shopify-zip-pricing-demo",
+  "version": "1.0.0",
+  "description": "Shopify ZIP Code-Based Product Pricing Demo with Node.js backend and mock storefront.",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js"
+  },
+  "keywords": [
+    "shopify",
+    "zipcode",
+    "pricing",
+    "express"
+  ],
+  "author": "Antigravity AI",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
